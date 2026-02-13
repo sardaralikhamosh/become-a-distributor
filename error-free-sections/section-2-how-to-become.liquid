@@ -1,0 +1,222 @@
+{% comment %}
+  Section 2: How to Become a Distributor - 3 Steps
+  Matches PDF design with ALOESUN pink branding
+{% endcomment %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  .how-to-become-section {
+    padding: 100px 20px;
+    background: #ffffff;
+  }
+
+  .how-to-become-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .how-to-become-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    text-align: center;
+    color: #2e2a39;
+    margin: 0 0 80px 0;
+    line-height: 1.3;
+  }
+
+  .steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .step-box {
+    text-align: center;
+  }
+
+  .step-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2e2a39;
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+  }
+
+  .step-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2e2a39;
+    margin: 0 0 16px 0;
+  }
+
+  .step-description {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #666666;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .apply-button-wrapper {
+    text-align: center;
+  }
+
+  .apply-button {
+    display: inline-block;
+    padding: 16px 48px;
+    background: #2e2a39;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+
+  .apply-button:hover {
+    background: hsl(333.39deg 80.42% 71.96%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(241, 129, 178, 0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .how-to-become-section {
+      padding: 60px 20px;
+    }
+
+    .how-to-become-heading {
+      font-size: 32px;
+      margin-bottom: 50px;
+    }
+
+    .steps-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .step-title {
+      font-size: 22px;
+    }
+
+    .step-description {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="how-to-become-section">
+  <div class="how-to-become-container">
+    <h2 class="how-to-become-heading">
+      {{ section.settings.section_title | default: 'How to Become a Distributor' }}
+    </h2>
+
+    <div class="steps-container">
+      {% for block in section.blocks %}
+        <div class="step-box">
+          <p class="step-label">{{ block.settings.step_label }}</p>
+          <h3 class="step-title">{{ block.settings.step_title }}</h3>
+          <p class="step-description">{{ block.settings.step_description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="apply-button-wrapper">
+      <a href="{% if section.settings.button_link != blank %}{{ section.settings.button_link }}{% else %}#apply{% endif %}" class="apply-button">
+        {{ section.settings.button_text | default: 'APPLY NOW' }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How to Become Steps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "How to Become a Distributor"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "APPLY NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_label",
+          "label": "Step Label",
+          "default": "Step 1: Apply"
+        },
+        {
+          "type": "text",
+          "id": "step_title",
+          "label": "Step Title",
+          "default": "Apply"
+        },
+        {
+          "type": "textarea",
+          "id": "step_description",
+          "label": "Step Description",
+          "default": "Fill out the online distributor application form."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "How to Become Steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 1: Apply",
+            "step_title": "Apply",
+            "step_description": "Fill out the online distributor application form."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 2: Get Approved",
+            "step_title": "Get Approved",
+            "step_description": "Submit required documents for verification."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_label": "Step 3: Start Selling",
+            "step_title": "Start Selling",
+            "step_description": "Start access to wholesale pricing, product catalogs, and ongoing support to launch Rev 320 in your market!"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

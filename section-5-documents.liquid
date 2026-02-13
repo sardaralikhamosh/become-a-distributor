@@ -1,0 +1,215 @@
+{% comment %}
+  Section 5: Documents Required to Apply - Accordion
+  Matches PDF design with ALOESUN pink branding
+{% endcomment %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  .documents-section {
+    padding: 100px 20px;
+    background: #f9f9f9;
+  }
+
+  .documents-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .documents-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    text-align: center;
+    color: #2e2a39;
+    margin: 0 0 80px 0;
+    line-height: 1.3;
+  }
+
+  .document-item {
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .document-header:hover .document-title {
+    color: hsl(333.39deg 80.42% 71.96%);
+  }
+
+  .document-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2e2a39;
+    margin: 0;
+    transition: color 0.2s ease;
+  }
+
+  .document-toggle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: #2e2a39;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+  }
+
+  .document-item.active .document-toggle {
+    transform: rotate(45deg);
+  }
+
+  .document-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .document-item.active .document-content {
+    max-height: 300px;
+  }
+
+  .document-description {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #666666;
+    line-height: 1.7;
+    padding: 0 0 28px 0;
+    margin: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .documents-section {
+      padding: 60px 20px;
+    }
+
+    .documents-heading {
+      font-size: 32px;
+      margin-bottom: 50px;
+    }
+
+    .document-title {
+      font-size: 16px;
+    }
+
+    .document-description {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="documents-section">
+  <div class="documents-container">
+    <h2 class="documents-heading">
+      {{ section.settings.section_title | default: 'Documents Required to Apply' }}
+    </h2>
+
+    <div class="documents-list">
+      {% for block in section.blocks %}
+        <div class="document-item" data-document-id="{{ block.id }}">
+          <div class="document-header" onclick="toggleDocument(this)">
+            <h3 class="document-title">{{ block.settings.document_title }}</h3>
+            <span class="document-toggle">+</span>
+          </div>
+          <div class="document-content">
+            <p class="document-description">{{ block.settings.document_description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleDocument(header) {
+    const item = header.closest('.document-item');
+    const allItems = document.querySelectorAll('.document-item');
+    
+    // Check if clicking on already active item
+    const isActive = item.classList.contains('active');
+    
+    // Close all items
+    allItems.forEach(doc => {
+      doc.classList.remove('active');
+    });
+    
+    // Open clicked item if it wasn't already active
+    if (!isActive) {
+      item.classList.add('active');
+    }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Documents Accordion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Documents Required to Apply"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "document",
+      "name": "Document",
+      "settings": [
+        {
+          "type": "text",
+          "id": "document_title",
+          "label": "Document Title",
+          "default": "Business License"
+        },
+        {
+          "type": "textarea",
+          "id": "document_description",
+          "label": "Document Description",
+          "default": "Valid business license or registration certificate from your local jurisdiction."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Documents Accordion",
+      "blocks": [
+        {
+          "type": "document",
+          "settings": {
+            "document_title": "Business License",
+            "document_description": "Valid business license or registration certificate from your local jurisdiction."
+          }
+        },
+        {
+          "type": "document",
+          "settings": {
+            "document_title": "Retail Sales Permit",
+            "document_description": "Reseller's permit or sales tax certificate if applicable in your region."
+          }
+        },
+        {
+          "type": "document",
+          "settings": {
+            "document_title": "Minimum Order Confirmation",
+            "document_description": "Acknowledgment of minimum order quantities and payment terms."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

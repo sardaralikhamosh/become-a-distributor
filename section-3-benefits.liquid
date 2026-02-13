@@ -1,0 +1,180 @@
+{% comment %}
+  Section 3: Benefits of Becoming a Distributor
+  Matches PDF design with ALOESUN pink branding
+{% endcomment %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  .benefits-section {
+    padding: 100px 20px;
+    background: #f9f9f9;
+  }
+
+  .benefits-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .benefits-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    text-align: center;
+    color: #2e2a39;
+    margin: 0 0 80px 0;
+    line-height: 1.3;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+  }
+
+  .benefit-card {
+    text-align: center;
+    background: #ffffff;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .benefit-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #2e2a39;
+    margin: 0 0 20px 0;
+    line-height: 1.4;
+  }
+
+  .benefit-highlight {
+    color: hsl(333.39deg 80.42% 71.96%);
+    font-weight: 700;
+  }
+
+  .benefit-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #666666;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .benefits-section {
+      padding: 60px 20px;
+    }
+
+    .benefits-heading {
+      font-size: 32px;
+      margin-bottom: 50px;
+    }
+
+    .benefits-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .benefit-heading {
+      font-size: 20px;
+    }
+
+    .benefit-text {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="benefits-section">
+  <div class="benefits-container">
+    <h2 class="benefits-heading">
+      {{ section.settings.section_title | default: 'Benefits of Becoming a Distributor' }}
+    </h2>
+
+    <div class="benefits-grid">
+      {% for block in section.blocks %}
+        <div class="benefit-card">
+          <h3 class="benefit-heading">
+            {{ block.settings.benefit_title_part1 }}
+            <span class="benefit-highlight">{{ block.settings.benefit_title_highlight }}</span>
+          </h3>
+          <p class="benefit-text">{{ block.settings.benefit_description }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefits Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Benefits of Becoming a Distributor"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "benefit_title_part1",
+          "label": "Title Part 1",
+          "default": "Exclusive"
+        },
+        {
+          "type": "text",
+          "id": "benefit_title_highlight",
+          "label": "Title Highlight (Pink)",
+          "default": "Product Access"
+        },
+        {
+          "type": "textarea",
+          "id": "benefit_description",
+          "label": "Benefit Description",
+          "default": "Gain access to the full range of professional hair care brands. Get Early, Discounts, and A-Class Hair."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefits Section",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "benefit_title_part1": "Exclusive",
+            "benefit_title_highlight": "Product Access",
+            "benefit_description": "Gain access to the full range of professional hair care brands. Get Early, Discounts, and A-Class Hair."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "benefit_title_part1": "Competitive",
+            "benefit_title_highlight": "Pricing",
+            "benefit_description": "Maximize your profit margins with competitive wholesale rates."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "benefit_title_part1": "Marketing & Sales",
+            "benefit_title_highlight": "Support",
+            "benefit_description": "Receive curated marketing materials, product education, and expert sales training."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

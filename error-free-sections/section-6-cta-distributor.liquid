@@ -1,0 +1,187 @@
+{% comment %}
+  Section 6: Ready to Become a Distributor - Image + CTA
+  Matches PDF design with ALOESUN pink branding
+{% endcomment %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  .cta-distributor-section {
+    padding: 100px 20px;
+    background: #ffffff;
+  }
+
+  .cta-distributor-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .cta-image-wrapper {
+    position: relative;
+  }
+
+  .cta-distributor-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  .cta-content-wrapper {
+    padding: 0;
+  }
+
+  .cta-distributor-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #2e2a39;
+    margin: 0 0 24px 0;
+    line-height: 1.3;
+  }
+
+  .cta-distributor-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #666666;
+    line-height: 1.7;
+    margin: 0 0 36px 0;
+  }
+
+  .cta-distributor-button {
+    display: inline-block;
+    padding: 16px 48px;
+    background: #2e2a39;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+
+  .cta-distributor-button:hover {
+    background: hsl(333.39deg 80.42% 71.96%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(241, 129, 178, 0.3);
+  }
+
+  /* Responsive */
+  @media (max-width: 968px) {
+    .cta-distributor-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .cta-image-wrapper {
+      order: 1;
+    }
+
+    .cta-content-wrapper {
+      order: 2;
+      text-align: center;
+    }
+
+    .cta-distributor-heading {
+      font-size: 32px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cta-distributor-section {
+      padding: 60px 20px;
+    }
+
+    .cta-distributor-heading {
+      font-size: 28px;
+    }
+
+    .cta-distributor-text {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="cta-distributor-section">
+  <div class="cta-distributor-container">
+    <div class="cta-image-wrapper">
+      {% if section.settings.cta_image != blank %}
+        <img 
+          src="{{ section.settings.cta_image | img_url: '1200x' }}" 
+          alt="{{ section.settings.cta_heading }}"
+          class="cta-distributor-image"
+          loading="lazy"
+        >
+      {% else %}
+        <img 
+          src="https://cdn.shopify.com/s/files/1/0000/0000/files/placeholder.jpg" 
+          alt="Ready to Become a Distributor"
+          class="cta-distributor-image"
+        >
+      {% endif %}
+    </div>
+
+    <div class="cta-content-wrapper">
+      <h2 class="cta-distributor-heading">
+        {{ section.settings.cta_heading | default: 'Ready to Become a Distributor?' }}
+      </h2>
+      <p class="cta-distributor-text">
+        {{ section.settings.cta_text | default: 'Join the Rev 320 Distributor Network and start offering premium, professional hair care.' }}
+      </p>
+      <a href="{% if section.settings.cta_button_link != blank %}{{ section.settings.cta_button_link }}{% else %}#apply{% endif %}" class="cta-distributor-button">
+        {{ section.settings.cta_button_text | default: 'APPLY NOW' }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA Distributor",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "cta_image",
+      "label": "CTA Image",
+      "info": "Recommended size: 600x800px minimum"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "Heading",
+      "default": "Ready to Become a Distributor?"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_text",
+      "label": "Description",
+      "default": "Join the Rev 320 Distributor Network and start offering premium, professional hair care."
+    },
+    {
+      "type": "text",
+      "id": "cta_button_text",
+      "label": "Button Text",
+      "default": "APPLY NOW"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Distributor"
+    }
+  ]
+}
+{% endschema %}
