@@ -1,0 +1,263 @@
+{% comment %}
+  Section: What's Included
+  File: sections/whats-included.liquid
+  Font system matches aloesun.com (Poppins, same weights/sizes as theme)
+{% endcomment %}
+
+<style>
+  /* ── Font: Poppins (matches aloesun.com theme exactly) ── */
+  #whats-included-{{ section.id }} {
+    background: {{ section.settings.background_color }};
+    padding-top: {{ section.settings.section_padding }}px;
+    padding-bottom: {{ section.settings.section_padding }}px;
+    font-family: Poppins, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 0.06rem;
+  }
+
+  /* ── Header ── */
+  #whats-included-{{ section.id }} .wi__header {
+    margin-bottom: 32px;
+  }
+
+  /* Title: matches theme h2 — font-weight 500, scaled heading */
+  #whats-included-{{ section.id }} .wi__title {
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: calc(1.3 * 2rem);   /* mirrors --font-heading-scale: 1.3 */
+    line-height: 1.3;
+    letter-spacing: 0.06rem;
+    text-transform: uppercase;
+    color: {{ section.settings.title_color }};
+    margin: 0 0 6px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #whats-included-{{ section.id }} .wi__title {
+      font-size: calc(1.3 * 2.4rem); /* desktop */
+    }
+  }
+
+  /* Subtitle: matches theme caption — 1.2rem, weight 400 */
+  #whats-included-{{ section.id }} .wi__subtitle {
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: {{ section.settings.subtitle_color }};
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── Grid ── */
+  #whats-included-{{ section.id }} .wi__grid {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* ── Card ── */
+  #whats-included-{{ section.id }} .wi__item {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  #whats-included-{{ section.id }} .wi__item img {
+    display: block;
+    width: 100%;
+    height: {{ section.settings.image_height }}px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  #whats-included-{{ section.id }} .wi__item:hover img {
+    transform: scale(1.04);
+  }
+
+  /* ── Hover label: bold Poppins, matches theme weight-bold: 700 ── */
+  #whats-included-{{ section.id }} .wi__label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.62) 0%, transparent 100%);
+    color: #ffffff;
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    padding: 28px 12px 14px;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  #whats-included-{{ section.id }} .wi__item:hover .wi__label {
+    opacity: 1;
+  }
+
+  /* ── Placeholder SVG fallback ── */
+  #whats-included-{{ section.id }} .wi__placeholder {
+    width: 100%;
+    height: {{ section.settings.image_height }}px;
+    background: #f0f3eb;
+    display: block;
+  }
+
+  /* ── Responsive ── */
+  @media screen and (max-width: 989px) {
+    #whats-included-{{ section.id }} .wi__grid {
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #whats-included-{{ section.id }} .wi__item {
+      flex: 1 1 calc(50% - 8px);
+    }
+    #whats-included-{{ section.id }} .wi__item img,
+    #whats-included-{{ section.id }} .wi__placeholder {
+      height: 220px;
+    }
+    #whats-included-{{ section.id }} .wi__title {
+      font-size: calc(1.3 * 1.8rem);
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    #whats-included-{{ section.id }} .wi__item {
+      flex: 1 1 100%;
+    }
+  }
+</style>
+
+<section id="whats-included-{{ section.id }}" class="shopify-section-whats-included">
+
+  <div class="wi__header">
+    <h2 class="wi__title">{{ section.settings.title }}</h2>
+    <p class="wi__subtitle">{{ section.settings.subtitle }}</p>
+  </div>
+
+  <div class="wi__grid">
+    {% for block in section.blocks %}
+      {% if block.type == 'image_card' %}
+        <div class="wi__item" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 600 | image_tag:
+              loading: 'lazy',
+              alt: block.settings.label,
+              width: 600
+            }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'wi__placeholder' }}
+          {% endif %}
+
+          {% if block.settings.label != blank %}
+            <div class="wi__label">{{ block.settings.label }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "What's Included",
+  "tag": "section",
+  "class": "section-whats-included",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "What's Included"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Section Subtitle",
+      "default": "At Every Beaches Vacation"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title Color",
+      "default": "#2e2a39"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle Color",
+      "default": "#2e2a39"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Image Height (px)",
+      "min": 200,
+      "max": 600,
+      "step": 10,
+      "default": 380
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Top & Bottom Padding (px)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "default": 52
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_card",
+      "name": "Image Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Hover Label",
+          "default": "Water Parks"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "What's Included",
+      "blocks": [
+        { "type": "image_card", "settings": { "label": "Water Parks" } },
+        { "type": "image_card", "settings": { "label": "Kids Activities" } },
+        { "type": "image_card", "settings": { "label": "Scuba Diving" } },
+        { "type": "image_card", "settings": { "label": "Entertainment" } },
+        { "type": "image_card", "settings": { "label": "Fine Dining" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

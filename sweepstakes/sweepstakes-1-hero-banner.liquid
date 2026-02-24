@@ -1,0 +1,444 @@
+{% comment %}
+  Section: Hero Sweepstakes / Win a Vacation
+  File: sections/hero-sweepstakes.liquid
+  Font system: Poppins — matches aloesun.com theme exactly
+{% endcomment %}
+
+<style>
+  /* ══════════════════════════════════════════
+     HERO BANNER
+  ══════════════════════════════════════════ */
+  #hs-{{ section.id }} {
+    font-family: Poppins, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.06rem;
+  }
+
+  /* Full-width image banner */
+  #hs-{{ section.id }} .hs__banner {
+    position: relative;
+    width: 100%;
+    min-height: {{ section.settings.banner_height }}px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #hs-{{ section.id }} .hs__banner-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* Dark overlay (optional) */
+  #hs-{{ section.id }} .hs__banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+    pointer-events: none;
+  }
+
+  /* Banner text block — right-center aligned like the reference */
+  #hs-{{ section.id }} .hs__banner-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 60px 24px 100px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: 8%;
+  }
+
+  /* "ENTER FOR A CHANCE TO" — small caps label */
+  #hs-{{ section.id }} .hs__eyebrow {
+    display: block;
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  /* "WIN 4 DAYS IN" — bold headline */
+  #hs-{{ section.id }} .hs__headline {
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 6px;
+  }
+
+  /* "Paradise" — script/italic style */
+  #hs-{{ section.id }} .hs__script {
+    display: block;
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════════════════
+     WHITE CONTENT CARD  (overlaps banner)
+  ══════════════════════════════════════════ */
+  #hs-{{ section.id }} .hs__card-wrap {
+    position: relative;
+    z-index: 3;
+    margin-top: -80px;          /* pulls card up over banner */
+    padding: 0 24px 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  #hs-{{ section.id }} .hs__card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+    max-width: 780px;
+    width: 100%;
+    padding: 48px 56px 52px;
+    text-align: center;
+  }
+
+  /* Card heading — "WIN A 4-DAY, 3-NIGHT…" */
+  #hs-{{ section.id }} .hs__card-title {
+    font-family: Poppins, sans-serif;
+    font-weight: 700;               /* bold, matches --font-body-weight-bold */
+    font-size: calc(1.3 * 1.8rem); /* heading-scale × base  ≈ 23px */
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #2e2a39;                 /* matches --color-base-text */
+    margin: 0 0 10px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #hs-{{ section.id }} .hs__card-title {
+      font-size: calc(1.3 * 2rem);  /* ~26px desktop */
+    }
+  }
+
+  /* Card sub-heading — "AT THE SANDALS OR BEACHES…" */
+  #hs-{{ section.id }} .hs__card-sub {
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    font-size: 1.1rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #2e2a39;
+    margin: 0 0 24px;
+    line-height: 1.5;
+  }
+
+  /* Card body copy */
+  #hs-{{ section.id }} .hs__card-body {
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    font-size: 1.5rem;              /* matches theme body 1.5rem */
+    line-height: calc(1 + 0.8 / 1.0);
+    letter-spacing: 0.06rem;
+    color: #2e2a39;
+    margin: 0 0 8px;
+    max-width: 580px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  @media screen and (min-width: 750px) {
+    #hs-{{ section.id }} .hs__card-body {
+      font-size: 1.6rem;            /* matches theme 1.6rem desktop */
+    }
+  }
+
+  /* "privacy policy" link styling */
+  #hs-{{ section.id }} .hs__card-body a {
+    font-weight: 700;
+    color: #2e2a39;
+    text-decoration: underline;
+  }
+
+  /* Note line — "*Note: Airfare not included" */
+  #hs-{{ section.id }} .hs__note {
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    letter-spacing: 0.06rem;
+    color: {{ section.settings.button_color }};
+    margin: 12px 0 32px;
+    line-height: 1.5;
+  }
+
+  #hs-{{ section.id }} .hs__note strong {
+    font-weight: 700;
+  }
+
+  /* CTA Button */
+  #hs-{{ section.id }} .hs__btn {
+    display: inline-block;
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    background-color: {{ section.settings.button_color }};
+    padding: 16px 36px;
+    border-radius: {{ section.settings.button_radius }}px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.25s ease, transform 0.2s ease;
+    line-height: 1;
+  }
+
+  #hs-{{ section.id }} .hs__btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+  }
+
+  /* ══════════════════════════════════════════
+     BOTTOM ACCENT BAR
+  ══════════════════════════════════════════ */
+  #hs-{{ section.id }} .hs__accent-bar {
+    height: {{ section.settings.bar_height }}px;
+    background-color: {{ section.settings.button_color }};
+    margin-top: 40px;
+    width: 100%;
+  }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════ */
+  @media screen and (max-width: 749px) {
+    #hs-{{ section.id }} .hs__banner-content {
+      margin-right: auto;
+      padding: 48px 20px 90px;
+    }
+
+    #hs-{{ section.id }} .hs__card {
+      padding: 36px 24px 40px;
+    }
+
+    #hs-{{ section.id }} .hs__card-wrap {
+      margin-top: -60px;
+    }
+  }
+
+  /* Placeholder bg when no image set */
+  #hs-{{ section.id }} .hs__banner--no-image {
+    background: linear-gradient(135deg, #2dccd3, #f17eb0);
+  }
+</style>
+
+<div id="hs-{{ section.id }}">
+
+  <!-- ── HERO BANNER ── -->
+  <div class="hs__banner{% unless section.settings.banner_image %} hs__banner--no-image{% endunless %}">
+
+    {% if section.settings.banner_image %}
+      {{ section.settings.banner_image | image_url: width: 2000 | image_tag:
+        class: 'hs__banner-bg',
+        loading: 'eager',
+        alt: section.settings.headline,
+        sizes: '100vw'
+      }}
+    {% endif %}
+
+    <div class="hs__banner-overlay"></div>
+
+    <div class="hs__banner-content">
+      {% if section.settings.eyebrow != blank %}
+        <span class="hs__eyebrow">{{ section.settings.eyebrow }}</span>
+      {% endif %}
+
+      {% if section.settings.headline != blank %}
+        <h1 class="hs__headline">{{ section.settings.headline }}</h1>
+      {% endif %}
+
+      {% if section.settings.script_text != blank %}
+        <span class="hs__script">{{ section.settings.script_text }}</span>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- ── WHITE CONTENT CARD ── -->
+  <div class="hs__card-wrap">
+    <div class="hs__card">
+
+      {% if section.settings.card_title != blank %}
+        <h2 class="hs__card-title">{{ section.settings.card_title }}</h2>
+      {% endif %}
+
+      {% if section.settings.card_subtitle != blank %}
+        <p class="hs__card-sub">{{ section.settings.card_subtitle }}</p>
+      {% endif %}
+
+      {% if section.settings.card_body != blank %}
+        <div class="hs__card-body">{{ section.settings.card_body }}</div>
+      {% endif %}
+
+      {% if section.settings.note != blank %}
+        <p class="hs__note">{{ section.settings.note }}</p>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <a
+          href="{{ section.settings.button_url }}"
+          class="hs__btn"
+        >{{ section.settings.button_label }}</a>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- ── BOTTOM ACCENT BAR ── -->
+  <div class="hs__accent-bar"></div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Hero Sweepstakes",
+  "tag": "section",
+  "class": "section-hero-sweepstakes",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "label": "Banner Height (px)",
+      "min": 300,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image Overlay Opacity (%)",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Enter for a chance to"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "WIN 4 DAYS IN"
+    },
+    {
+      "type": "text",
+      "id": "script_text",
+      "label": "Script / Italic Text",
+      "default": "Paradise"
+    },
+    {
+      "type": "header",
+      "content": "Content Card"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Card Heading",
+      "default": "Win a 4-Day, 3-Night Luxury All-Inclusive Vacation"
+    },
+    {
+      "type": "text",
+      "id": "card_subtitle",
+      "label": "Card Sub-heading",
+      "default": "At the Sandals or Beaches Resort of your choice"
+    },
+    {
+      "type": "richtext",
+      "id": "card_body",
+      "label": "Card Body Copy",
+      "default": "<p>Participate now for a chance to win a Luxury All-Inclusive vacation getaway for two adults at a Sandals or Beaches Resort of your choice (subject to availability). To enter our sweepstakes, please agree to the official rules and complete this form. No purchase necessary. By entering, the information collected will be used in accordance with our <a href=\"/policies/privacy-policy\"><strong>privacy policy</strong></a>.</p>"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note Text",
+      "default": "*Note: Airfare not included"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "See Sweepstakes Official Rules"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button Link"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button & Accent Bar Color",
+      "default": "#f17eb0"
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Button Border Radius (px)",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Accent Bar"
+    },
+    {
+      "type": "range",
+      "id": "bar_height",
+      "label": "Bottom Bar Height (px)",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Sweepstakes"
+    }
+  ]
+}
+{% endschema %}
