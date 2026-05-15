@@ -1,0 +1,416 @@
+{% comment %}
+  Section 6: Ready to Become a Distributor - Image/Video + CTA
+  Matches PDF design with ALOESUN pink branding
+  Updated: Scroll-triggered autoplay — video plays when in view, pauses when out.
+           Controls always visible.
+{% endcomment %}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+  .cta-distributor-section {
+    padding: 100px 20px;
+    background: #ffffff;
+  }
+
+  .cta-distributor-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .cta-image-wrapper {
+    position: relative;
+  }
+
+  /* ── Image ── */
+  .cta-distributor-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  /* ── Video wrapper ── */
+  .cta-video-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* Native <video> — fills column, controls always shown */
+  .cta-video-wrapper video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Embed iframes (YouTube / Vimeo) — 16:9 ratio box */
+  .cta-video-embed {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+  }
+
+  .cta-video-embed iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* ── Content ── */
+  .cta-content-wrapper {
+    padding: 0;
+  }
+
+  .cta-distributor-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #f17fb1;
+    margin: 0 0 24px 0;
+    line-height: 1.3;
+  }
+
+  .cta-distributor-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #666666;
+    line-height: 1.7;
+    margin: 0 0 36px 0;
+  }
+
+  .cta-distributor-button {
+    display: inline-block;
+    padding: 16px 48px;
+    background: #f17fb1;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+
+  .cta-distributor-button:hover {
+    background: hsl(333.39deg 80.42% 71.96%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(241, 129, 178, 0.3);
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 968px) {
+    .cta-distributor-container {
+      grid-template-columns: 1fr;
+      gap: 50px;
+    }
+
+    .cta-image-wrapper {
+      order: 1;
+    }
+
+    .cta-content-wrapper {
+      order: 2;
+      text-align: center;
+    }
+
+    .cta-distributor-heading {
+      font-size: 32px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cta-distributor-section {
+      padding: 60px 20px;
+    }
+
+    .cta-distributor-heading {
+      font-size: 28px;
+    }
+
+    .cta-distributor-text {
+      font-size: 15px;
+    }
+  }
+</style>
+
+<section class="cta-distributor-section">
+  <div class="cta-distributor-container">
+
+    <!-- ── MEDIA COLUMN (video takes priority over image) ── -->
+    <div class="cta-image-wrapper">
+
+      {%- assign has_video_url  = section.settings.video_url  | present -%}
+      {%- assign has_video_file = section.settings.video_file | present -%}
+      {%- assign has_image      = section.settings.cta_image  | present -%}
+
+      {% if has_video_file %}
+        <!-- Hosted .mp4 — scroll-triggered autoplay (muted), controls always visible -->
+        <div class="cta-video-wrapper">
+          <video
+            id="cta-scroll-video-{{ section.id }}"
+            class="cta-scroll-video"
+            src="{{ section.settings.video_file }}"
+            muted
+            playsinline
+            {% if section.settings.video_loop %}loop{% endif %}
+            controls
+            preload="metadata"
+            poster="{% if has_image %}{{ section.settings.cta_image | img_url: '1200x' }}{% endif %}"
+          ></video>
+        </div>
+
+      {% elsif has_video_url %}
+        <!-- YouTube / Vimeo embed — scroll-triggered play/pause via postMessage -->
+        {%- assign raw_url = section.settings.video_url -%}
+
+        {%- if raw_url contains 'youtube.com/watch' -%}
+          {%- assign video_id  = raw_url | split: 'v=' | last | split: '&' | first -%}
+          {%- assign embed_url = 'https://www.youtube.com/embed/' | append: video_id | append: '?enablejsapi=1' -%}
+          {%- if section.settings.video_loop -%}
+            {%- assign embed_url = embed_url | append: '&loop=1&playlist=' | append: video_id -%}
+          {%- endif -%}
+        {%- elsif raw_url contains 'youtu.be/' -%}
+          {%- assign video_id  = raw_url | split: 'youtu.be/' | last | split: '?' | first -%}
+          {%- assign embed_url = 'https://www.youtube.com/embed/' | append: video_id | append: '?enablejsapi=1' -%}
+        {%- elsif raw_url contains 'vimeo.com/' -%}
+          {%- assign video_id  = raw_url | split: 'vimeo.com/' | last | split: '?' | first -%}
+          {%- assign embed_url = 'https://player.vimeo.com/video/' | append: video_id | append: '?api=1' -%}
+          {%- if section.settings.video_loop -%}
+            {%- assign embed_url = embed_url | append: '&loop=1' -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- assign embed_url = raw_url -%}
+        {%- endif -%}
+
+        <div class="cta-video-wrapper">
+          <div class="cta-video-embed">
+            <iframe
+              id="cta-embed-{{ section.id }}"
+              class="cta-scroll-embed"
+              src="{{ embed_url }}"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              loading="lazy"
+              title="{{ section.settings.cta_heading }}"
+            ></iframe>
+          </div>
+        </div>
+
+      {% elsif has_image %}
+        <!-- Fallback: static image -->
+        <img
+          src="{{ section.settings.cta_image | img_url: '1200x' }}"
+          alt="{{ section.settings.cta_heading }}"
+          class="cta-distributor-image"
+          loading="lazy"
+        >
+
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'cta-distributor-image placeholder' }}
+      {% endif %}
+
+    </div>
+    <!-- /MEDIA COLUMN -->
+
+    <!-- ── CONTENT COLUMN ── -->
+    <div class="cta-content-wrapper">
+      <h2 class="cta-distributor-heading">
+        {{ section.settings.cta_heading | default: 'Ready to Become a Distributor?' }}
+      </h2>
+      <p class="cta-distributor-text">
+        {{ section.settings.cta_text | default: 'Join the Rev 320 Distributor Network and start offering premium, professional hair care.' }}
+      </p>
+      <a
+        href="{% if section.settings.cta_button_link != blank %}{{ section.settings.cta_button_link }}{% else %}#apply{% endif %}"
+        class="cta-distributor-button"
+      >
+        {{ section.settings.cta_button_text | default: 'APPLY NOW' }}
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     SCROLL-TRIGGERED AUTOPLAY
+     Works for both native <video> and YouTube/Vimeo iframes.
+     • Plays  when ≥ 40 % of the element enters the viewport
+     • Pauses when it leaves
+     • Controls bar always remains visible
+══════════════════════════════════════════ -->
+<script>
+(function () {
+  var THRESHOLD = 0.4; // fraction of element that must be visible to trigger play
+
+  /* ── 1. Native <video> (hosted .mp4) ── */
+  var video = document.getElementById('cta-scroll-video-{{ section.id }}');
+  if (video) {
+    var userPaused = false; // track if the visitor manually paused
+
+    /* Detect manual pause so we don't re-start against the user's intent */
+    video.addEventListener('pause', function () {
+      /* IntersectionObserver fires synchronously during its callback,
+         so use a small flag to distinguish observer-pauses from user-pauses */
+      if (!video._observerPausing) {
+        userPaused = true;
+      }
+    });
+    video.addEventListener('play', function () {
+      userPaused = false;
+    });
+
+    var videoObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          if (!userPaused) {
+            video.play().catch(function () {});
+          }
+        } else {
+          video._observerPausing = true;
+          video.pause();
+          video._observerPausing = false;
+        }
+      });
+    }, { threshold: THRESHOLD });
+
+    videoObserver.observe(video);
+  }
+
+  /* ── 2. Embedded iframe (YouTube / Vimeo) ── */
+  var iframe = document.getElementById('cta-embed-{{ section.id }}');
+  if (iframe) {
+    var src     = iframe.getAttribute('src') || '';
+    var isYT    = src.indexOf('youtube.com') > -1;
+    var isVimeo = src.indexOf('vimeo.com')   > -1;
+
+    function sendCmd(cmd) {
+      try {
+        if (isYT) {
+          /* YouTube IFrame API postMessage */
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: cmd, args: [] }),
+            'https://www.youtube.com'
+          );
+        } else if (isVimeo) {
+          /* Vimeo Player API postMessage */
+          iframe.contentWindow.postMessage(
+            JSON.stringify({ method: cmd }),
+            'https://player.vimeo.com'
+          );
+        }
+      } catch (e) {}
+    }
+
+    function startEmbedObserver() {
+      var embedObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          sendCmd(entry.isIntersecting
+            ? (isVimeo ? 'play' : 'playVideo')
+            : (isVimeo ? 'pause' : 'pauseVideo')
+          );
+        });
+      }, { threshold: THRESHOLD });
+
+      embedObserver.observe(iframe);
+    }
+
+    /* Begin observing after the iframe has loaded so the JS API is ready */
+    if (iframe.contentDocument && iframe.contentDocument.readyState === 'complete') {
+      startEmbedObserver();
+    } else {
+      iframe.addEventListener('load', startEmbedObserver);
+    }
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "CTA Distributor",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Media — Video (overrides image if set)"
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video Embed URL",
+      "info": "Paste a YouTube or Vimeo URL. The video auto-plays (muted) when scrolled into view and pauses when scrolled out."
+    },
+    {
+      "type": "text",
+      "id": "video_file",
+      "label": "Hosted Video URL (.mp4)",
+      "info": "Direct URL to an .mp4 from Shopify Files. Takes priority over embed URL. Auto-plays (muted) on scroll-in; controls always visible."
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "Loop video",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Media — Image (fallback)"
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_image",
+      "label": "Image",
+      "info": "Shown when no video is set. Also used as video poster frame. Recommended: 600x800px."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "Heading",
+      "default": "Ready to Become a Distributor?"
+    },
+    {
+      "type": "textarea",
+      "id": "cta_text",
+      "label": "Description",
+      "default": "Join the Rev 320 Distributor Network and start offering premium, professional hair care."
+    },
+    {
+      "type": "text",
+      "id": "cta_button_text",
+      "label": "Button Text",
+      "default": "APPLY NOW"
+    },
+    {
+      "type": "url",
+      "id": "cta_button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CTA Distributor"
+    }
+  ]
+}
+{% endschema %}

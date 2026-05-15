@@ -1,0 +1,489 @@
+{% comment %}
+  Section: Sweepstakes Hero Banner (Slider Only)
+  File: sections/sweepstakes-hero-banner.liquid
+  Font system: Poppins — matches aloesun.com theme exactly
+{% endcomment %}
+
+<style>
+  /* ══════════════════════════════════════════
+     HERO BANNER
+  ══════════════════════════════════════════ */
+  #hs-banner-{{ section.id }} {
+    font-family: Poppins, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0.06rem;
+  }
+
+  #hs-banner-{{ section.id }} .hs__banner {
+    position: relative;
+    width: 100%;
+    min-height: {{ section.settings.banner_height }}px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDER STYLES
+  ══════════════════════════════════════════ */
+  #hs-banner-{{ section.id }} .hs__slider {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #hs-banner-{{ section.id }} .hs__slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.9s ease-in-out;
+    pointer-events: none;
+  }
+
+  #hs-banner-{{ section.id }} .hs__slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #hs-banner-{{ section.id }} .hs__slide-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  #hs-banner-{{ section.id }} .hs__slide--fallback {
+    background: linear-gradient(135deg, #2dccd3, #f17eb0);
+  }
+
+  /* Dark overlay */
+  #hs-banner-{{ section.id }} .hs__banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }});
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ══════════════════════════════════════════
+     SLIDER ARROWS
+  ══════════════════════════════════════════ */
+  #hs-banner-{{ section.id }} .hs__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 4;
+    background: rgba(255, 255, 255, 0.20);
+    border: 2px solid rgba(255, 255, 255, 0.60);
+    color: #ffffff;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    padding: 0;
+    line-height: 1;
+  }
+
+  #hs-banner-{{ section.id }} .hs__arrow:hover {
+    background: rgba(255, 255, 255, 0.38);
+    border-color: rgba(255, 255, 255, 0.90);
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  #hs-banner-{{ section.id }} .hs__arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    display: block;
+  }
+
+  #hs-banner-{{ section.id }} .hs__arrow--prev { left: 18px; }
+  #hs-banner-{{ section.id }} .hs__arrow--next { right: 18px; }
+
+  /* ══════════════════════════════════════════
+     SLIDER DOTS
+  ══════════════════════════════════════════ */
+  #hs-banner-{{ section.id }} .hs__dots {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  #hs-banner-{{ section.id }} .hs__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.50);
+    border: 2px solid rgba(255, 255, 255, 0.70);
+    cursor: pointer;
+    transition: background 0.25s ease, width 0.25s ease;
+    padding: 0;
+  }
+
+  #hs-banner-{{ section.id }} .hs__dot.is-active {
+    background: #ffffff;
+    border-color: #ffffff;
+    width: 22px;
+    border-radius: 4px;
+  }
+
+  /* ══════════════════════════════════════════
+     BANNER TEXT CONTENT
+  ══════════════════════════════════════════ */
+  #hs-banner-{{ section.id }} .hs__banner-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 60px 24px 100px;
+    max-width: 700px;
+  }
+
+  #hs-banner-{{ section.id }} .hs__eyebrow {
+    display: block;
+    font-family: Poppins, sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  #hs-banner-{{ section.id }} .hs__headline {
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: clamp(3.2rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin: 0 0 6px;
+  }
+
+  #hs-banner-{{ section.id }} .hs__script {
+    display: block;
+    font-family: Poppins, sans-serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════ */
+  @media screen and (max-width: 749px) {
+    #hs-banner-{{ section.id }} .hs__arrow {
+      width: 36px;
+      height: 36px;
+    }
+    #hs-banner-{{ section.id }} .hs__arrow svg {
+      width: 14px;
+      height: 14px;
+    }
+    #hs-banner-{{ section.id }} .hs__arrow--prev { left: 10px; }
+    #hs-banner-{{ section.id }} .hs__arrow--next { right: 10px; }
+  }
+</style>
+
+<div id="hs-banner-{{ section.id }}">
+
+  <div class="hs__banner">
+
+    <!-- SLIDER TRACK -->
+    <div class="hs__slider">
+
+      {% assign has_slides = false %}
+
+      {% if section.settings.banner_image %}
+        {% assign has_slides = true %}
+        <div class="hs__slide is-active">
+          {{ section.settings.banner_image | image_url: width: 2000 | image_tag:
+            class: 'hs__slide-bg',
+            loading: 'eager',
+            alt: section.settings.headline,
+            sizes: '100vw'
+          }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.banner_image_2 %}
+        {% assign has_slides = true %}
+        <div class="hs__slide">
+          {{ section.settings.banner_image_2 | image_url: width: 2000 | image_tag:
+            class: 'hs__slide-bg',
+            loading: 'lazy',
+            alt: section.settings.headline,
+            sizes: '100vw'
+          }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.banner_image_3 %}
+        {% assign has_slides = true %}
+        <div class="hs__slide">
+          {{ section.settings.banner_image_3 | image_url: width: 2000 | image_tag:
+            class: 'hs__slide-bg',
+            loading: 'lazy',
+            alt: section.settings.headline,
+            sizes: '100vw'
+          }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.banner_image_4 %}
+        {% assign has_slides = true %}
+        <div class="hs__slide">
+          {{ section.settings.banner_image_4 | image_url: width: 2000 | image_tag:
+            class: 'hs__slide-bg',
+            loading: 'lazy',
+            alt: section.settings.headline,
+            sizes: '100vw'
+          }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.banner_image_5 %}
+        {% assign has_slides = true %}
+        <div class="hs__slide">
+          {{ section.settings.banner_image_5 | image_url: width: 2000 | image_tag:
+            class: 'hs__slide-bg',
+            loading: 'lazy',
+            alt: section.settings.headline,
+            sizes: '100vw'
+          }}
+        </div>
+      {% endif %}
+
+      {% unless has_slides %}
+        <div class="hs__slide hs__slide--fallback is-active"></div>
+      {% endunless %}
+
+    </div>
+    <!-- /SLIDER TRACK -->
+
+    <div class="hs__banner-overlay"></div>
+
+    <!-- ARROWS -->
+    <button class="hs__arrow hs__arrow--prev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="hs__arrow hs__arrow--next" aria-label="Next slide">
+      <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+    </button>
+
+    <!-- DOTS -->
+    <div class="hs__dots"></div>
+
+    <!-- BANNER TEXT -->
+    <div class="hs__banner-content">
+      {% if section.settings.headline != blank %}
+        <h1 class="hs__headline">{{ section.settings.headline }}</h1>
+      {% endif %}
+      {% if section.settings.script_text != blank %}
+        <span class="hs__script">{{ section.settings.script_text }}</span>
+      {% endif %}
+      {% if section.settings.eyebrow != blank %}
+        <span class="hs__eyebrow">{{ section.settings.eyebrow }}</span>
+      {% endif %}
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var sectionId = {{ section.id | json }};
+  var autoDelay = {{ section.settings.slide_interval | default: 5000 }};
+
+  function initSlider() {
+    var root = document.getElementById('hs-banner-' + sectionId);
+    if (!root) return;
+
+    var slides   = Array.from(root.querySelectorAll('.hs__slide'));
+    var dotsWrap = root.querySelector('.hs__dots');
+    var prevBtn  = root.querySelector('.hs__arrow--prev');
+    var nextBtn  = root.querySelector('.hs__arrow--next');
+
+    if (!slides.length) return;
+
+    if (slides.length <= 1) {
+      if (prevBtn) prevBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+      if (dotsWrap) dotsWrap.style.display = 'none';
+      return;
+    }
+
+    var current = 0;
+    var timer   = null;
+
+    var dots = slides.map(function (_, i) {
+      var btn = document.createElement('button');
+      btn.className = 'hs__dot' + (i === 0 ? ' is-active' : '');
+      btn.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      btn.addEventListener('click', function () { goTo(i); resetTimer(); });
+      dotsWrap.appendChild(btn);
+      return btn;
+    });
+
+    function goTo(index) {
+      slides[current].classList.remove('is-active');
+      dots[current].classList.remove('is-active');
+      current = (index + slides.length) % slides.length;
+      slides[current].classList.add('is-active');
+      dots[current].classList.add('is-active');
+    }
+
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+
+    function startTimer() { timer = setInterval(next, autoDelay); }
+    function resetTimer()  { clearInterval(timer); startTimer(); }
+
+    prevBtn.addEventListener('click', function () { prev(); resetTimer(); });
+    nextBtn.addEventListener('click', function () { next(); resetTimer(); });
+
+    var banner = root.querySelector('.hs__banner');
+    banner.addEventListener('mouseenter', function () { clearInterval(timer); });
+    banner.addEventListener('mouseleave', startTimer);
+
+    var touchStartX = 0;
+    banner.addEventListener('touchstart', function (e) {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    banner.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); resetTimer(); }
+    }, { passive: true });
+
+    startTimer();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSlider);
+  } else {
+    initSlider();
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Sweepstakes Hero Banner",
+  "tag": "section",
+  "class": "section-sweepstakes-hero-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Slider Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Background Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_2",
+      "label": "Background Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_3",
+      "label": "Background Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_4",
+      "label": "Background Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image_5",
+      "label": "Background Image 5"
+    },
+    {
+      "type": "range",
+      "id": "slide_interval",
+      "label": "Auto-slide Interval (ms)",
+      "min": 2000,
+      "max": 9500,
+      "step": 500,
+      "default": 5000
+    },
+    {
+      "type": "range",
+      "id": "banner_height",
+      "label": "Banner Height (px)",
+      "min": 300,
+      "max": 800,
+      "step": 10,
+      "default": 500
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image Overlay Opacity (%)",
+      "min": 0,
+      "max": 70,
+      "step": 5,
+      "default": 10
+    },
+    {
+      "type": "header",
+      "content": "Banner Text"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "Enter for a chance to"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "WIN 4 DAYS IN"
+    },
+    {
+      "type": "text",
+      "id": "script_text",
+      "label": "Script / Italic Text",
+      "default": "Paradise"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sweepstakes Hero Banner"
+    }
+  ]
+}
+{% endschema %}
